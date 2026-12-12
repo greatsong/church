@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>교회 일정 원본에 2주 자동 일정표 입히기</title><style>
+:root{--navy:#1f3a5f;--line:#d7dee8;--soft:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#1c2733;line-height:1.7;font-size:16px;background:#fff}
+main{max-width:780px;margin:0 auto;padding:24px 18px 80px}
+header.top{background:var(--navy);color:#fff;padding:22px 18px}
+header.top .in{max-width:780px;margin:0 auto}
+header.top h1{margin:0 0 4px;font-size:24px}
+header.top p{margin:0;opacity:.85;font-size:14px}
+nav.links{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+nav.links a,.btn{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:14px;background:transparent;cursor:pointer;font-family:inherit}
+nav.links a.on{background:#fff;color:var(--navy)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tools .btn,section .btn{border-color:var(--navy);color:var(--navy)}
+section{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+section>h2{margin:0;background:var(--soft);border-bottom:1px solid var(--line);padding:10px 14px;font-size:18px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
+section>.body{padding:6px 16px 12px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.lead{font-size:15px;color:#46525f}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s}
+.toast.on{opacity:1}
+@media print{header.top{background:none;color:var(--navy);padding:0 0 6px;border-bottom:2px solid var(--navy)}nav.links,.tools,.btn,.toast{display:none!important}main{padding:10px 0}section{break-inside:auto;border:none;border-top:1px solid var(--line);border-radius:0}section>h2{background:none;padding:8px 0;break-after:avoid}h3,li,tr{break-inside:avoid}section>.body{padding:0}body{font-size:12.5px}@page{size:A4;margin:16mm 14mm}}
+</style></head>
+<body><header class="top"><div class="in"><h1>교회 일정 원본에 2주 자동 일정표 입히기</h1><p>설치 안내 · 2026-12-12 판 · 코드 v5.5</p><nav class="links"><a href="./" class="">운영자 안내</a><a href="install.html" class="on">원본 설치 안내</a></nav></div></header>
+<main><div class="tools"><button class="btn" data-copy="url">주소 복사</button><button class="btn" data-copy="all">전체 글 복사</button><button class="btn" onclick="print()">PDF로 저장·인쇄</button></div>
+
+<p><b>설치 매뉴얼, 2026-12-12 판(코드 v5.5).</b> 시범판 「교회 일정 | 2주 자동 일정표 (시범판)」에서 확인한 기능을 실제로 쓰는 「교회 일정」 시트에 옮기는 순서입니다.</p>
+
+<section id="s1"><h2><span>0. 먼저 정할 것: 누가 설치하나</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<p>스크립트는 <b>시트 소유자 계정으로만</b> 설치됩니다(다른 계정은 ‘일정표 소유자 계정으로 설치하세요’ 오류). 자동 시계와 버튼도 설치한 계정의 권한으로 돌아갑니다. 한 원본에는 <b>한 사람이 한 번만</b> 설치합니다(두 프로젝트가 같은 시트를 다루면 판 전환이 겹칩니다).</p>
+<table border="1" cellpadding="6">
+<tr><th>방법</th><th>좋은 점</th><th>신경 쓸 점</th></tr>
+<tr><td><b>가. 소유자가 직접 설치</b></td><td>주소와 공유가 그대로. 교인들은 바뀐 것을 거의 느끼지 못함.</td><td>소유자 분이 1~7단계를 따라 해야 함(약 40분). 나중에 고칠 때도 그분 계정이 필요. 소유자 분에게 시범판 보기 권한이 있어야 탭을 복사할 수 있음.</td></tr>
+<tr><td><b>가-1. 소유자 계정으로 함께 설치</b></td><td>가와 같음. 소유자 분은 로그인과 ‘허용’만 하고 나머지는 PD님 쪽 Claude가 크롬에서 진행.</td><td>맨 아래 ‘함께 설치하는 날’ 참고.</td></tr>
+<tr><td><b>나. 소유권을 PD님께 넘겨받고 PD님이 설치</b></td><td>주소와 공유가 그대로. 앞으로 고치는 일을 PD님이 맡을 수 있음.</td><td>소유자 분이 공유 → 소유권 이전을 요청하고 PD님이 수락해야 함.</td></tr>
+<tr><td><b>다. 시범판을 정식판으로 바꾸기</b></td><td>이미 설치와 시험이 끝나 있음.</td><td>주소가 바뀜. 원본의 최근 예약을 옮기고 교인들에게 새 주소를 알려야 함.</td></tr>
+</table>
+
+</div></section><section id="s2"><h2><span>1. 준비 (5분)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>원본을 열고 파일 → 사본 만들기로 <b>백업 사본</b>을 하나 둡니다. 설치를 완전히 되돌릴 때는 이 사본을 씁니다.</li>
+<li>설치는 주일 밤(새 판이 넘어가는 때)을 피해 주중에 합니다.</li>
+<li>원본의 파일 → 설정 → 시간대가 ‘(GMT+09:00) 서울’인지 봅니다.</li>
+<li>원본 ‘Main’ 탭에서 2주 뒤 예약을 어디에 적어 왔는지 확인합니다. 142행 아래나 다른 탭에 있으면 4단계 전에 따로 적어 둡니다.</li>
+<li>시범판에서 보기 → 숨겨진 시트로 ‘초기화 양식’, ‘전환 기록’, ‘자동 반영 기록’을 잠시 보이게 합니다.</li>
+</ol>
+
+</div></section><section id="s3"><h2><span>2. 탭 옮기기 (10분)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<p>시범판의 다섯 탭을 하나씩 원본으로 복사합니다. 탭 이름을 오른쪽 클릭 → <b>복사 대상 → 기존 스프레드시트</b> → 「교회 일정」.</p>
+<ul><li>고정 일정, 기타 입력, 초기화 양식, 전환 기록, 자동 반영 기록</li></ul>
+<p>원본에서 할 일:</p>
+<ol>
+<li>복사된 탭 이름에 붙은 ‘의 사본’ 같은 말을 지워 원래 이름과 글자, 띄어쓰기까지 똑같이 맞춥니다. ‘고정 일정’, ‘기타 입력’ 이름이 다르면 설치가 ‘관리자 보호를 확인하세요’로, ‘초기화 양식’이 다르면 양식 오류로 멈춥니다. ‘전환 기록’ 이름이 다르면 오류 없이 기록만 빠지니 특히 조심합니다.</li>
+<li>‘전환 기록’과 ‘자동 반영 기록’은 2행부터 아래를 모두 지웁니다(시범판 기록이라 원본에서는 칸을 잘못 알아볼 수 있음). 1행 제목은 둡니다.</li>
+<li><b>숨기기 전에</b> ‘고정 일정’, ‘기타 입력’, ‘자동 반영 기록’ 탭을 하나씩 눌러 주소 끝 <b>#gid=</b> 뒤 숫자를 적어 둡니다. 예: 주소가 <code>…/edit#gid=1234567</code>이면 1234567.</li>
+<li>‘고정 일정’과 ‘기타 입력’의 체크칸, 색 드롭다운, 위쪽 상태 칸에 #REF! 같은 오류가 없는지 봅니다.</li>
+<li>‘초기화 양식’, ‘전환 기록’, ‘자동 반영 기록’은 탭 오른쪽 클릭 → 시트 숨기기. 시범판에서 잠시 보이게 한 탭도 다시 숨깁니다.</li>
+<li>‘자동 설정’ 탭은 옮기지 않습니다. 6단계에서 저절로 만들어집니다.</li>
+</ol>
+
+</div></section><section id="s4"><h2><span>3. 원본 첫 탭 맞추기 (5분)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>‘Main’ 탭 이름을 <b>직접 입력</b>으로 바꿉니다. 다른 파일이 ‘Main’ 이름으로 이 탭을 불러오고 있으면 그쪽도 고쳐야 합니다.</li>
+<li>A1 칸에 <b>지금 B3에 보이는 월요일</b>부터 13일 뒤 주일까지를 적습니다. 꼴은 정확히: <b>직접 입력  |  2026-12-14 ~ 2026-12-27</b> (‘~’ 양옆은 한 칸씩). 오늘 날짜가 이 기간 안(또는 시작 7일 전부터)이어야 합니다.</li>
+<li>날짜 머리글 14칸이 기간과 글자까지 맞아야 합니다: B3, B23, B43, B63, B83, B103, B123(첫 주 월~주일)과 L3, L23, …, L123(둘째 주). 꼴은 <b>12/14(월)</b>, 월 앞에 0을 붙이지 않고 일요일은 <b>(주일)</b>. 날짜 형식이 아니라 글자여야 합니다.</li>
+<li>장소 줄(4, 24, …, 124행의 C~K와 M~U)은 비전홀, 다윗방, 카페, 다니엘, 요셉, 주방, 그레이스홀, 미션홀, 본당 순서 그대로 둡니다.</li>
+</ol>
+
+</div></section><section id="s5"><h2><span>4. 보호 걸기 (5분)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<p>복사한 탭에는 보호가 따라오지 않으므로 다시 겁니다. 데이터 → 시트 및 범위 보호 → 시트.</p>
+<ul>
+<li><b>고정 일정, 기타 입력</b>: 시트 전체(‘특정 셀 제외’ 없이), ‘이 범위를 수정할 수 있는 사용자 제한’ → 소유자와 관리자만. ‘경고만 표시’로 두면 설치가 멈춥니다.</li>
+<li><b>자동 반영 기록</b>: 시트 전체, 소유자만.</li>
+<li><b>초기화 양식, 전환 기록</b>: 시트 전체, 소유자와 관리자만(양식이 망가지면 이후 모든 새 판이 망가지므로).</li>
+<li>‘직접 입력’은 지금처럼 교인 모두가 고칠 수 있게 둡니다.</li>
+</ul>
+
+</div></section><section id="s6"><h2><span>5. 스크립트 넣기 (5분)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>소유자 계정으로 script.google.com → <b>새 프로젝트</b>. 시범판 프로젝트를 고치거나 ‘사본 만들기’하지 않습니다(시범판의 기록이 따라옵니다). 이름은 ‘하늘씨앗교회 주중 일정 업데이트’.</li>
+<li>Code.gs 내용을 모두 지우고 v5.5 코드 전체를 붙여넣습니다(PD님이 전달).</li>
+<li>코드 맨 위 <b>const CH={id:'…',fixed:…,extra:…,registry:…</b> 네 값을 바꿉니다.
+ <br>id: 원본 주소에서 /d/ 와 /edit 사이의 긴 글자(따옴표는 그대로 둠)
+ <br>fixed: 2단계에서 적은 ‘고정 일정’ gid
+ <br>extra: ‘기타 입력’ gid
+ <br>registry: ‘자동 반영 기록’ gid</li>
+<li>저장(디스크 모양 단추)합니다.</li>
+</ol>
+
+</div></section><section id="s7"><h2><span>6. 설치 함수 실행 (10분, 이 순서대로)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>위쪽 함수 목록에서 <b>installChurchUpdate</b>를 골라 ‘실행’. 처음에는 권한 승인 창이 뜹니다. 본인 계정을 고르고 ‘고급’ → ‘(프로젝트 이름)(으)로 이동(안전하지 않음)’ → ‘허용’을 누릅니다. 본인이 만든 스크립트라 이렇게 나옵니다.</li>
+<li>원본 ‘고정 일정’ A2 체크칸을 눌러 시험합니다. 잠시 뒤 체크가 풀리고 옆 칸에 ‘완료 HH:MM / N칸 반영’이 나와야 합니다. 원본에 손으로 적어 둔 모임이 있으면 ‘보존’ 숫자가 클 수 있는데, 덮어쓰지 않았다는 뜻이라 정상입니다.</li>
+<li><b>installLowerBoards</b>를 실행합니다. 142행 아래에 다음 세 기간의 빈 판(교인이 2주 뒤 예약을 미리 적는 곳)이 생깁니다. 142행 아래에 값, 수식, 메모, 합친 칸이 있으면 덮어쓰지 않고 멈춥니다. 1단계 4번에서 적어 둔 것을 따로 남기고 142행부터 끝까지 행을 삭제한 뒤 다시 실행하고, 만들어진 같은 기간 판에 옮겨 적습니다. 이 함수가 중간에 멈췄을 때도 같은 방법으로 다시 합니다.</li>
+<li>마지막으로 <b>installAutoSchedule</b>를 실행합니다. 실행 로그에 ‘자동 설정 설치 완료: … 무렵 → … 판’이 나오면 됩니다. 이때부터 10분마다 시계가 돕니다. 중간에 멈추면 그대로 다시 실행합니다(반쯤 만든 탭은 지우고 새로 만듭니다). 넘기는 시각을 바꾸려면 ‘자동 설정’ B4를 고칩니다(시범판은 주일 22:00).</li>
+<li>cleanupTestRow20261212, churchBlockSelfTest는 시범판 정리와 시험용이라 실행하지 않습니다.</li>
+</ol>
+
+</div></section><section id="s8"><h2><span>7. 확인 (5분, 그리고 첫 주일 밤)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>‘자동 설정’ 탭이 생겼고 B9에 다음 전환 예정이 맞게 보이는지.</li>
+<li>‘직접 입력’에 고정 일정이 들어갔고, 원래 적혀 있던 예약은 그대로인지. 칸 바탕이 흰색이 아닌 곳은 자동 칸 색이 칠해지지 않을 수 있습니다.</li>
+<li>첫 주일 밤 전환 시각이 지나면 B10에 ‘… 판을 열었습니다’가 나오고, 숨은 ‘보관 …’ 탭이 생기고, 아래쪽 미리 예약이 위로 올라왔는지. 새 판의 위쪽 141행은 초기화 양식의 모양(색, 글꼴)으로 바뀝니다.</li>
+<li>교인들에게 운영자 매뉴얼의 링크를 원본 주소로 바꿔 알립니다.</li>
+<li>시범판을 더 쓰지 않으면 시범판 스크립트 프로젝트의 트리거(시계 모양) 두 개를 지웁니다. 남겨 두면 시범판도 계속 판이 넘어가서 옛 링크를 쓰는 사람이 헷갈릴 수 있습니다.</li>
+</ol>
+
+</div></section><section id="s9"><h2><span>문제가 생기면</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ul>
+<li>버튼 옆에 ‘중단: …’이 뜨면 그 문장을 그대로 PD님께 알려 주세요. 자주 나오는 것: 관리자 보호(4단계), 탭 이름(2단계), 날짜 머리글과 장소 순서(3단계).</li>
+<li>B10에 ‘판 전환 중단’이 뜨면 10분마다 멈춘 단계부터 다시 시도합니다. 늘 성공한다는 보장은 없으니, 한 시간이 지나도 같으면 그 문장을 PD님께 알립니다.</li>
+<li>자동 전환과 매일 반영만 멈추려면 스크립트 프로젝트의 트리거 가운데 <b>churchTick</b> 하나만 지웁니다(churchEdited까지 지우면 체크칸 버튼도 멈춥니다). 탭 이름, A1, 체크칸 같은 바뀐 모양까지 되돌리려면 1단계의 백업 사본을 씁니다.</li>
+</ul>
+
+</div></section><section id="s10"><h2><span>함께 설치하는 날 (가-1)</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>소유자 분 전용 크롬 프로필을 새로 만들고 소유자 구글 계정 하나만 로그인합니다(구글 계정이 여럿이면 승인 창이 다른 계정으로 뜰 수 있음).</li>
+<li>그 프로필에 Claude 확장 프로그램을 설치하고 PD님 Claude 계정으로 로그인, docs.google.com과 script.google.com을 허용합니다.</li>
+<li>Claude가 2~7단계를 진행합니다. 소유자 분은 로그인, 2단계 인증, 6단계 1번의 ‘허용’만 직접 누릅니다.</li>
+<li>끝나면 그 크롬 프로필에서 로그아웃하거나 프로필을 지웁니다.</li>
+</ol>
+
+</div></section><section id="s11"><h2><span>다를 고를 때: 시범판을 정식판으로</span><button class="btn" data-copy="sec">이 부분 복사</button></h2><div class="body">
+<ol>
+<li>원본 ‘Main’에서 지금 기간과 그 뒤 예약을 시범판 ‘직접 입력’의 같은 칸(2주 뒤는 142행 아래 같은 기간 판)에 값만 붙여넣기 합니다.</li>
+<li>시범판 이름에서 ‘(시범판)’을 빼고, 원본과 같은 사람들에게 같은 권한으로 공유합니다.</li>
+<li>원본 맨 위에 새 주소 안내를 적어 두고(소유자 분께 부탁), 교인들에게 새 주소를 알립니다.</li>
+</ol>
+</div></section></main><div class="toast"></div><script>
+function toast(m){const t=document.querySelector('.toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400);}
+async function put(text){try{await navigator.clipboard.writeText(text);}catch(_){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}toast('복사했습니다');}
+function textOf(el){return el.innerText.replace(/\n{3,}/g,'\n\n').trim();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const k=b.dataset.copy;
+ if(k==='url')put(location.href.split('#')[0]);else if(k==='all')put(document.title+'\n'+location.href.split('#')[0]+'\n\n'+[...document.querySelectorAll('section')].map(s=>textOf(s.querySelector('h2 span'))+'\n'+textOf(s.querySelector('.body'))).join('\n\n'));
+ else{const s=b.closest('section');put(textOf(s.querySelector('h2 span'))+'\n'+textOf(s.querySelector('.body')));}});
+</script></body></html>
